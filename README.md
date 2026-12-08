@@ -32,6 +32,14 @@ Online recruitment fraud exposes job seekers to identity theft, credential harve
 
 ---
 
+## 📸 Project Screenshots
+
+### Image 1
+![Image 1](./image1.png)
+
+### Image 2
+![Image 2](./image2.png)
+
 ## How It Was Solved
 
 1. **Leakage-Free Data Splits & Duplicate Audit (`src/data_validation.py`):**
