@@ -1,0 +1,11 @@
+Classification Report — Gradient Boosting (SVD+Struct)
+============================================================
+                precision    recall  f1-score   support
+
+Legitimate (0)     0.9741    0.9962    0.9850      3403
+Fraudulent (1)     0.8646    0.4798    0.6171       173
+
+      accuracy                         0.9712      3576
+     macro avg     0.9194    0.7380    0.8011      3576
+  weighted avg     0.9688    0.9712    0.9672      3576
+

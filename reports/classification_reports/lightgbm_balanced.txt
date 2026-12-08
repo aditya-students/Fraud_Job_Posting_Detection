@@ -1,0 +1,11 @@
+Classification Report — LightGBM (Balanced)
+============================================================
+                precision    recall  f1-score   support
+
+Legitimate (0)     0.9907    0.9979    0.9943      3403
+Fraudulent (1)     0.9527    0.8150    0.8785       173
+
+      accuracy                         0.9891      3576
+     macro avg     0.9717    0.9065    0.9364      3576
+  weighted avg     0.9888    0.9891    0.9887      3576
+

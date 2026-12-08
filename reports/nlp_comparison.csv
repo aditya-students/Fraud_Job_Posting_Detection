@@ -1,0 +1,5 @@
+approach,train_plus_embed_time_sec,test_inference_ms_per_sample,model_size_mb,fraud_precision,fraud_recall,fraud_f1,roc_auc,pr_auc,status
+TF-IDF (word 1-2) + Logistic Regression,16.84,1.824,0.47,0.8613,0.8613,0.8613,0.99,0.9327,completed
+TF-IDF (word 1-2) + Linear SVM,18.42,1.7837,0.63,0.9778,0.763,0.8571,0.9878,0.9336,completed
+SentenceTransformer (all-MiniLM-L6-v2) + Logistic Regression,874.62,100.1277,86.66,0.2892,0.8208,0.4277,0.9362,0.607,completed
+SentenceTransformer (all-MiniLM-L6-v2) + Linear SVM,876.32,100.14,86.66,0.7778,0.3642,0.4961,0.9406,0.641,completed

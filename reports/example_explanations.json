@@ -1,0 +1,202 @@
+[
+  {
+    "case": "True Positive (Correct Fraud)",
+    "job_id": 7831,
+    "title": "Position Finance Assistant",
+    "fraud_probability": 0.7433,
+    "top_fraud_drivers": [
+      {
+        "feature": "company_profile_missing",
+        "contribution": 1.3489
+      },
+      {
+        "feature": "suspicious_salary_indicator",
+        "contribution": 0.5002
+      },
+      {
+        "feature": "word_tfidf__assistant",
+        "contribution": 0.3359
+      },
+      {
+        "feature": "employment_type_Part-time",
+        "contribution": 0.2579
+      },
+      {
+        "feature": "word_tfidf__time time",
+        "contribution": 0.2486
+      }
+    ],
+    "top_legit_drivers": [
+      {
+        "feature": "word_tfidf__monday",
+        "contribution": -0.1833
+      },
+      {
+        "feature": "word_tfidf__join team",
+        "contribution": -0.1785
+      },
+      {
+        "feature": "avg_word_len",
+        "contribution": -0.1669
+      },
+      {
+        "feature": "word_tfidf__client",
+        "contribution": -0.1636
+      },
+      {
+        "feature": "word_tfidf__days",
+        "contribution": -0.1621
+      }
+    ]
+  },
+  {
+    "case": "True Negative (Correct Legit)",
+    "job_id": 16996,
+    "title": "EXCELLENT ER RN Opportunity Available Now",
+    "fraud_probability": 0.0007,
+    "top_fraud_drivers": [
+      {
+        "feature": "company_profile_missing",
+        "contribution": 1.3489
+      },
+      {
+        "feature": "word_tfidf__rn",
+        "contribution": 0.9127
+      },
+      {
+        "feature": "word_tfidf__center",
+        "contribution": 0.3555
+      },
+      {
+        "feature": "word_tfidf__program",
+        "contribution": 0.2937
+      },
+      {
+        "feature": "word_tfidf__excellence",
+        "contribution": 0.1776
+      }
+    ],
+    "top_legit_drivers": [
+      {
+        "feature": "has_company_logo",
+        "contribution": -1.2721
+      },
+      {
+        "feature": "salary_range_missing",
+        "contribution": -0.7186
+      },
+      {
+        "feature": "employment_type_Full-time",
+        "contribution": -0.3914
+      },
+      {
+        "feature": "word_tfidf__client",
+        "contribution": -0.391
+      },
+      {
+        "feature": "word_tfidf__medical",
+        "contribution": -0.2457
+      }
+    ]
+  },
+  {
+    "case": "False Positive (Legit Flagged)",
+    "job_id": 7238,
+    "title": "Sales Consultant",
+    "fraud_probability": 0.5518,
+    "top_fraud_drivers": [
+      {
+        "feature": "company_profile_missing",
+        "contribution": 1.3489
+      },
+      {
+        "feature": "word_tfidf__money",
+        "contribution": 0.7055
+      },
+      {
+        "feature": "word_tfidf__earn",
+        "contribution": 0.4535
+      },
+      {
+        "feature": "word_tfidf__line",
+        "contribution": 0.4012
+      },
+      {
+        "feature": "word_tfidf__cash",
+        "contribution": 0.2705
+      }
+    ],
+    "top_legit_drivers": [
+      {
+        "feature": "salary_range_missing",
+        "contribution": -0.7186
+      },
+      {
+        "feature": "word_tfidf__nbsp",
+        "contribution": -0.4771
+      },
+      {
+        "feature": "employment_type_missing",
+        "contribution": -0.4363
+      },
+      {
+        "feature": "employment_type_Unspecified",
+        "contribution": -0.4363
+      },
+      {
+        "feature": "word_tfidf__fashion",
+        "contribution": -0.23
+      }
+    ]
+  },
+  {
+    "case": "False Negative (Fraud Missed)",
+    "job_id": 17649,
+    "title": "Vemma Brand Partner",
+    "fraud_probability": 0.0141,
+    "top_fraud_drivers": [
+      {
+        "feature": "company_profile_missing",
+        "contribution": 1.3489
+      },
+      {
+        "feature": "word_tfidf__motivated",
+        "contribution": 0.4385
+      },
+      {
+        "feature": "word_tfidf__real",
+        "contribution": 0.4376
+      },
+      {
+        "feature": "word_tfidf__follow",
+        "contribution": 0.3058
+      },
+      {
+        "feature": "word_tfidf__limited",
+        "contribution": 0.1988
+      }
+    ],
+    "top_legit_drivers": [
+      {
+        "feature": "salary_range_missing",
+        "contribution": -0.7186
+      },
+      {
+        "feature": "exclamation_count",
+        "contribution": -0.6734
+      },
+      {
+        "feature": "required_experience_Not Applicable",
+        "contribution": -0.5778
+      },
+      {
+        "feature": "employment_type_Full-time",
+        "contribution": -0.3914
+      },
+      {
+        "feature": "word_tfidf__successful",
+        "contribution": -0.3461
+      }
+    ]
+  }
+]

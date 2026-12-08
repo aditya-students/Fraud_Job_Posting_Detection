@@ -115,10 +115,10 @@
 
         <div class="field">
           <label for="threshold">
-            Decision threshold: <span id="threshold-value">0.50</span>
+            Decision threshold: <span id="threshold-value">0.35</span>
           </label>
-          <input type="range" id="threshold" name="threshold" min="0" max="1" step="0.05" value="0.5" />
-          <p class="hint">Lower = flags more postings as fraudulent (favors recall). Higher = stricter (favors precision).</p>
+          <input type="range" id="threshold" name="threshold" min="0" max="1" step="0.05" value="0.35" />
+          <p class="hint">Default 0.35 (validation-tuned max-F1). Lower = favors recall; higher = favors precision.</p>
         </div>
 
         <button type="submit" id="submit-btn" class="submit-btn">Review posting</button>

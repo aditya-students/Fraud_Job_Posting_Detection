@@ -1,0 +1,11 @@
+Classification Report — XGBoost (Weighted)
+============================================================
+                precision    recall  f1-score   support
+
+Legitimate (0)     0.9909    0.9885    0.9897      3403
+Fraudulent (1)     0.7845    0.8208    0.8023       173
+
+      accuracy                         0.9804      3576
+     macro avg     0.8877    0.9047    0.8960      3576
+  weighted avg     0.9809    0.9804    0.9806      3576
+

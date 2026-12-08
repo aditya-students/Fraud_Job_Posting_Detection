@@ -1,0 +1,117 @@
+{
+  "n_rows": 17880,
+  "n_cols": 18,
+  "class_distribution": {
+    "0": 17014,
+    "1": 866
+  },
+  "fraud_rate_pct": 4.84,
+  "imbalance_ratio": 19.65,
+  "exact_row_dupes_excl_id": 281,
+  "exact_text_dupes": 1814,
+  "normalized_text_dupes": 2008,
+  "exact_title_desc_dupes": 2093,
+  "inconsistent_labels_on_duplicate_text": 0,
+  "missing_values": {
+    "job_id": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "title": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "location": {
+      "missing_count": 346,
+      "missing_pct": 1.94
+    },
+    "department": {
+      "missing_count": 11547,
+      "missing_pct": 64.58
+    },
+    "salary_range": {
+      "missing_count": 15012,
+      "missing_pct": 83.96
+    },
+    "company_profile": {
+      "missing_count": 3308,
+      "missing_pct": 18.5
+    },
+    "description": {
+      "missing_count": 1,
+      "missing_pct": 0.01
+    },
+    "requirements": {
+      "missing_count": 2696,
+      "missing_pct": 15.08
+    },
+    "benefits": {
+      "missing_count": 7212,
+      "missing_pct": 40.34
+    },
+    "telecommuting": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "has_company_logo": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "has_questions": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "employment_type": {
+      "missing_count": 3471,
+      "missing_pct": 19.41
+    },
+    "required_experience": {
+      "missing_count": 7050,
+      "missing_pct": 39.43
+    },
+    "required_education": {
+      "missing_count": 8105,
+      "missing_pct": 45.33
+    },
+    "industry": {
+      "missing_count": 4903,
+      "missing_pct": 27.42
+    },
+    "function": {
+      "missing_count": 6455,
+      "missing_pct": 36.1
+    },
+    "fraudulent": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  },
+  "categorical_summary": {
+    "employment_type": {
+      "unique_non_null": 5,
+      "missing_count": 3471
+    },
+    "required_experience": {
+      "unique_non_null": 7,
+      "missing_count": 7050
+    },
+    "required_education": {
+      "unique_non_null": 13,
+      "missing_count": 8105
+    },
+    "industry": {
+      "unique_non_null": 131,
+      "missing_count": 4903
+    },
+    "function": {
+      "unique_non_null": 37,
+      "missing_count": 6455
+    }
+  },
+  "text_length_stats": {
+    "legit_desc_mean_chars": 1221.2,
+    "legit_desc_median_chars": 1027.0,
+    "fraud_desc_mean_chars": 1154.8,
+    "fraud_desc_median_chars": 844.5
+  }
+}

@@ -1,0 +1,11 @@
+Classification Report — Final LightGBM_Tuned (Train+Val fit, thresh=0.35)
+============================================================
+                precision    recall  f1-score   support
+
+Legitimate (0)     0.9930    0.9956    0.9943      3403
+Fraudulent (1)     0.9085    0.8613    0.8843       173
+
+      accuracy                         0.9891      3576
+     macro avg     0.9508    0.9284    0.9393      3576
+  weighted avg     0.9889    0.9891    0.9890      3576
+

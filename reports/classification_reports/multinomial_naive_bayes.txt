@@ -1,0 +1,11 @@
+Classification Report — Multinomial Naive Bayes
+============================================================
+                precision    recall  f1-score   support
+
+Legitimate (0)     0.9776    0.9894    0.9835      3403
+Fraudulent (1)     0.7273    0.5549    0.6295       173
+
+      accuracy                         0.9684      3576
+     macro avg     0.8525    0.7722    0.8065      3576
+  weighted avg     0.9655    0.9684    0.9664      3576
+

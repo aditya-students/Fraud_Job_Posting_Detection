@@ -1,0 +1,9 @@
+config,val_fraud_f1,val_pr_auc,test_accuracy,test_fraud_precision,test_fraud_recall,test_fraud_f1,test_roc_auc,test_pr_auc,train_time_sec
+A1: TF-IDF Unigrams Only,0.7885,0.887,0.9866,0.8492,0.8786,0.8636,0.9902,0.9353,15.51
+A2: TF-IDF Unigrams+Bigrams Only,0.7942,0.8854,0.9866,0.8613,0.8613,0.8613,0.99,0.9327,31.82
+A3: TF-IDF Word(1-2)+Char(3-5) Only,0.773,0.8821,0.9863,0.8523,0.8671,0.8596,0.9884,0.9245,162.58
+B: Structured Features Only (Base+Eng),0.3135,0.3336,0.8303,0.1864,0.7457,0.2983,0.8467,0.2908,0.36
+C: TF-IDF + Base Structured (Notebook),0.8095,0.8971,0.9818,0.7784,0.8728,0.8229,0.9926,0.9315,16.61
+D: TF-IDF + Engineered Fraud Indicators,0.7986,0.9011,0.9815,0.7662,0.8902,0.8235,0.9936,0.9301,16.46
+E1: Full Combined (Word TF-IDF+Eng+OHE),0.8191,0.911,0.9832,0.7897,0.8902,0.837,0.9924,0.9315,13.04
+E2: Full Combined + Char N-grams,0.8028,0.9071,0.9857,0.8211,0.9017,0.8595,0.9911,0.9313,106.45

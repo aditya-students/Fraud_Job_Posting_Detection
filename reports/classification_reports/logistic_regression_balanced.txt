@@ -1,0 +1,11 @@
+Classification Report — Logistic Regression (Balanced)
+============================================================
+                precision    recall  f1-score   support
+
+Legitimate (0)     0.9935    0.9868    0.9901      3403
+Fraudulent (1)     0.7704    0.8728    0.8184       173
+
+      accuracy                         0.9813      3576
+     macro avg     0.8819    0.9298    0.9043      3576
+  weighted avg     0.9827    0.9813    0.9818      3576
+

@@ -1,0 +1,5 @@
+mode,batch_size,mean_latency_ms,median_latency_ms,p95_latency_ms,throughput_preds_per_sec,model_file_size_mb,peak_traced_mem_mb
+Single-record (n=300),1,37.185,33.455,53.365,26.9,1.52,10.78
+"Batch (size=32, 10 runs)",32,109.885,108.711,115.164,291.2,1.52,0.497
+"Batch (size=128, 10 runs)",128,347.463,343.231,393.004,368.4,1.52,0.497
+"Batch (size=512, 10 runs)",512,1285.53,1311.441,1425.196,398.3,1.52,0.497

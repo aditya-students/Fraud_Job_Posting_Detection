@@ -1,0 +1,81 @@
+source,rank,feature,weight
+LR_top_fraud,1,word_tfidf__link,6.9236
+LR_top_fraud,2,word_tfidf__aptitude,4.9883
+LR_top_fraud,3,word_tfidf__receptionist,4.5438
+LR_top_fraud,4,word_tfidf__high school,4.4177
+LR_top_fraud,5,word_tfidf__signing,4.1806
+LR_top_fraud,6,word_tfidf__data entry,4.1444
+LR_top_fraud,7,word_tfidf__compensation package,4.0728
+LR_top_fraud,8,word_tfidf__money,4.0569
+LR_top_fraud,9,word_tfidf__leveraging,4.0502
+LR_top_fraud,10,word_tfidf__earn,3.8508
+LR_top_fraud,11,word_tfidf__industry,3.8391
+LR_top_fraud,12,word_tfidf__offshore,3.8357
+LR_top_fraud,13,word_tfidf__efficient,3.7568
+LR_top_fraud,14,word_tfidf__contract,3.6778
+LR_top_fraud,15,contact_info_count,3.6522
+LR_top_fraud,16,word_tfidf__retirement,3.6174
+LR_top_fraud,17,word_tfidf__encouraged,3.613
+LR_top_fraud,18,word_tfidf__engineering,3.5893
+LR_top_fraud,19,word_tfidf__staffing solutions,3.5737
+LR_top_fraud,20,word_tfidf__oil gas,3.5436
+LR_top_legitimate,1,word_tfidf__english,-3.6453
+LR_top_legitimate,2,word_tfidf__client,-3.3631
+LR_top_legitimate,3,word_tfidf__successful,-2.9461
+LR_top_legitimate,4,word_tfidf__fun,-2.8608
+LR_top_legitimate,5,exclamation_count,-2.8283
+LR_top_legitimate,6,word_tfidf__website,-2.6606
+LR_top_legitimate,7,word_tfidf__companies,-2.6502
+LR_top_legitimate,8,word_tfidf__growing,-2.5885
+LR_top_legitimate,9,word_tfidf__know,-2.5679
+LR_top_legitimate,10,word_tfidf__software,-2.5393
+LR_top_legitimate,11,word_tfidf__exceptional,-2.5351
+LR_top_legitimate,12,word_tfidf__recruitment,-2.5167
+LR_top_legitimate,13,word_tfidf__setting,-2.4711
+LR_top_legitimate,14,word_tfidf__social,-2.4568
+LR_top_legitimate,15,word_tfidf__team,-2.3737
+LR_top_legitimate,16,word_tfidf__join team,-2.3593
+LR_top_legitimate,17,word_tfidf__procedures,-2.3321
+LR_top_legitimate,18,word_tfidf__days,-2.2871
+LR_top_legitimate,19,word_tfidf__comfortable,-2.2733
+LR_top_legitimate,20,word_tfidf__independently team,-2.2701
+XGBoost_gain_top20,1,word_tfidf__permanent,0.0178
+XGBoost_gain_top20,2,word_tfidf__staffing solutions,0.0163
+XGBoost_gain_top20,3,word_tfidf__time permanent,0.0162
+XGBoost_gain_top20,4,word_tfidf__maximizing,0.0159
+XGBoost_gain_top20,5,word_tfidf__abroad,0.0127
+XGBoost_gain_top20,6,word_tfidf__new exciting,0.0123
+XGBoost_gain_top20,7,word_tfidf__living,0.0103
+XGBoost_gain_top20,8,has_company_logo,0.0103
+XGBoost_gain_top20,9,company_profile_missing,0.0102
+XGBoost_gain_top20,10,word_tfidf__relevant job,0.0098
+XGBoost_gain_top20,11,word_tfidf__work home,0.0094
+XGBoost_gain_top20,12,word_tfidf__inquiries,0.009
+XGBoost_gain_top20,13,word_tfidf__website,0.0089
+XGBoost_gain_top20,14,word_tfidf__bonus program,0.0086
+XGBoost_gain_top20,15,word_tfidf__work life,0.0085
+XGBoost_gain_top20,16,word_tfidf__data entry,0.0084
+XGBoost_gain_top20,17,word_tfidf__size,0.0082
+XGBoost_gain_top20,18,word_tfidf__encouraged,0.0082
+XGBoost_gain_top20,19,word_tfidf__growing,0.008
+XGBoost_gain_top20,20,word_tfidf__love,0.0075
+SHAP_mean_abs_LR,1,has_company_logo,0.4033
+SHAP_mean_abs_LR,2,company_profile_missing,0.3766
+SHAP_mean_abs_LR,3,required_education_Bachelor's Degree,0.2775
+SHAP_mean_abs_LR,4,salary_range_missing,0.2075
+SHAP_mean_abs_LR,5,employment_type_Full-time,0.1784
+SHAP_mean_abs_LR,6,required_experience_Associate,0.1616
+SHAP_mean_abs_LR,7,employment_type_Unspecified,0.1532
+SHAP_mean_abs_LR,8,employment_type_missing,0.1532
+SHAP_mean_abs_LR,9,company_profile_len,0.1508
+SHAP_mean_abs_LR,10,required_education_High School or equivalent,0.1371
+SHAP_mean_abs_LR,11,has_questions,0.1347
+SHAP_mean_abs_LR,12,word_count,0.1224
+SHAP_mean_abs_LR,13,contact_info_count,0.1079
+SHAP_mean_abs_LR,14,required_experience_Mid-Senior level,0.1054
+SHAP_mean_abs_LR,15,url_count,0.1006
+SHAP_mean_abs_LR,16,required_experience_missing,0.0834
+SHAP_mean_abs_LR,17,required_experience_Unspecified,0.0834
+SHAP_mean_abs_LR,18,desc_len,0.0804
+SHAP_mean_abs_LR,19,required_experience_Not Applicable,0.0777
+SHAP_mean_abs_LR,20,exclamation_count,0.075

@@ -1,25 +1,26 @@
-import re
+from pathlib import Path
+import json
 import joblib
-import pandas as pd
-from scipy.sparse import hstack, csr_matrix
-from fastapi.middleware.cors import CORSMiddleware
-
 from fastapi import FastAPI, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="Fake Job Posting Detection API")
+ROOT = Path(__file__).resolve().parent
+PIPELINE_PATH = ROOT / "final_fraud_pipeline.joblib"
+METADATA_PATH = ROOT / "model_metadata.json"
 
-# ---------------------------------------------------------
-# Load the trained artifacts
-# ---------------------------------------------------------
-tfidf = joblib.load("tfidf_vectorizer.pkl")
-scaler = joblib.load("minmax_scaler.pkl")
-model = joblib.load("best_logistic_regression_model.pkl")
+if METADATA_PATH.exists():
+    MODEL_METADATA = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
+    DEFAULT_THRESHOLD = float(MODEL_METADATA.get("selected_threshold", 0.35))
+    MODEL_NAME = str(MODEL_METADATA.get("selected_model_name", "LightGBM_Tuned"))
+else:
+    MODEL_METADATA = {}
+    DEFAULT_THRESHOLD = 0.5
+    MODEL_NAME = "LogisticRegression_Baseline"
 
-# Exact structured column order the scaler/model were trained on
-STRUCT_COLUMNS = list(scaler.feature_names_in_)
-CAT_COLS = ["employment_type", "required_experience", "required_education"]
-TEXT_FIELDS = ["title", "company_profile", "description", "requirements", "benefits"]
+pipeline = joblib.load(PIPELINE_PATH)
+
+app = FastAPI(title="Fake Job Posting Detection API", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -28,22 +29,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ---------------------------------------------------------
-# Text cleaning (same as the notebook)
-# ---------------------------------------------------------
-def clean_text(text):
-    text = str(text or "")
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"http\S+|www\.\S+", " ", text)
-    text = text.lower()
-    text = re.sub(r"[^a-z\s]", " ", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
 
-
-# ---------------------------------------------------------
-# Request schema (with validation)
-# ---------------------------------------------------------
 class JobPosting(BaseModel):
     title: str = Field(..., min_length=1, description="Job title (required)")
     company_profile: str = ""
@@ -51,7 +37,6 @@ class JobPosting(BaseModel):
     requirements: str = ""
     benefits: str = ""
 
-    # binary flags: only 0 or 1 allowed
     telecommuting: int = Field(0, ge=0, le=1)
     has_company_logo: int = Field(0, ge=0, le=1)
     has_questions: int = Field(0, ge=0, le=1)
@@ -62,54 +47,78 @@ class JobPosting(BaseModel):
     salary_range: str | None = None
 
 
-# ---------------------------------------------------------
-# Feature building + prediction
-# ---------------------------------------------------------
-def predict_posting(posting: dict, threshold: float = 0.5):
-    # text features
-    combined = " ".join(str(posting.get(f, "")) for f in TEXT_FIELDS)
-    cleaned = clean_text(combined)
-    text_vec = tfidf.transform([cleaned])
+class BatchJobPostings(BaseModel):
+    postings: list[JobPosting] = Field(..., min_length=1, description="Non-empty list of job postings")
 
-    # structured features
-    row = {
-        "telecommuting": int(posting.get("telecommuting", 0) or 0),
-        "has_company_logo": int(posting.get("has_company_logo", 0) or 0),
-        "has_questions": int(posting.get("has_questions", 0) or 0),
-        "company_profile_missing": int(not posting.get("company_profile")),
-        "requirements_missing": int(not posting.get("requirements")),
-        "benefits_missing": int(not posting.get("benefits")),
-        "salary_range_missing": int(not posting.get("salary_range")),
-        "text_len": len(cleaned),
-        "word_count": len(cleaned.split()),
-    }
-    for col in CAT_COLS:
-        row[col] = posting.get(col) or "Unspecified"
 
-    row_df = pd.DataFrame([row])
-    row_df = pd.get_dummies(row_df, columns=CAT_COLS)
-    row_df = row_df.reindex(columns=STRUCT_COLUMNS, fill_value=0)
-    struct_scaled = scaler.transform(row_df)
-
-    # combine text + structured, predict
-    X = hstack([text_vec, csr_matrix(struct_scaled)]).tocsr()
-    proba = model.predict_proba(X)[0, 1]
+def predict_posting(posting: dict, threshold: float = DEFAULT_THRESHOLD) -> dict:
+    proba = float(pipeline.predict_proba([posting])[0, 1])
     label = "FRAUDULENT" if proba >= threshold else "LEGITIMATE"
+    return {
+        "prediction": label,
+        "fraud_probability": round(proba, 4),
+        "threshold_used": round(float(threshold), 4),
+    }
 
-    return {"prediction": label, "fraud_probability": round(float(proba), 4)}
+
+def predict_postings_batch(postings: list[dict], threshold: float = DEFAULT_THRESHOLD) -> list[dict]:
+    probs = pipeline.predict_proba(postings)[:, 1]
+    results = []
+    for proba in probs:
+        p = float(proba)
+        label = "FRAUDULENT" if p >= threshold else "LEGITIMATE"
+        results.append({
+            "prediction": label,
+            "fraud_probability": round(p, 4),
+            "threshold_used": round(float(threshold), 4),
+        })
+    return results
 
 
-# ---------------------------------------------------------
-# Routes
-# ---------------------------------------------------------
 @app.get("/")
 def home():
-    return {"message": "Fake Job Posting Detection API is running"}
+    return {
+        "message": "Fake Job Posting Detection API is running",
+        "model": MODEL_NAME,
+        "default_threshold": DEFAULT_THRESHOLD,
+    }
+
+
+@app.get("/model-info")
+def model_info():
+    return {
+        "model": MODEL_NAME,
+        "default_threshold": DEFAULT_THRESHOLD,
+        "metadata": MODEL_METADATA,
+    }
 
 
 @app.post("/predict")
 def predict(
     posting: JobPosting,
-    threshold: float = Query(0.5, ge=0.0, le=1.0, description="Probability cutoff for FRAUDULENT label"),
+    threshold: float = Query(
+        DEFAULT_THRESHOLD,
+        ge=0.0,
+        le=1.0,
+        description="Probability cutoff for FRAUDULENT label",
+    ),
 ):
-    return predict_posting(posting.dict(), threshold)
+    return predict_posting(posting.model_dump(), threshold)
+
+
+@app.post("/predict/batch")
+def predict_batch(
+    payload: BatchJobPostings,
+    threshold: float = Query(
+        DEFAULT_THRESHOLD,
+        ge=0.0,
+        le=1.0,
+        description="Probability cutoff for FRAUDULENT label",
+    ),
+):
+    rows = [p.model_dump() for p in payload.postings]
+    return {
+        "predictions": predict_postings_batch(rows, threshold),
+        "count": len(rows),
+        "threshold_used": round(float(threshold), 4),
+    }

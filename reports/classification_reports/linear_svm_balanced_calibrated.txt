@@ -1,0 +1,11 @@
+Classification Report — Linear SVM (Balanced, Calibrated)
+============================================================
+                precision    recall  f1-score   support
+
+Legitimate (0)     0.9895    0.9985    0.9940      3403
+Fraudulent (1)     0.9648    0.7919    0.8698       173
+
+      accuracy                         0.9885      3576
+     macro avg     0.9772    0.8952    0.9319      3576
+  weighted avg     0.9883    0.9885    0.9880      3576
+

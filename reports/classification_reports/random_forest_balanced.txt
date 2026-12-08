@@ -1,0 +1,11 @@
+Classification Report — Random Forest (Balanced)
+============================================================
+                precision    recall  f1-score   support
+
+Legitimate (0)     0.9787    0.9988    0.9887      3403
+Fraudulent (1)     0.9612    0.5723    0.7174       173
+
+      accuracy                         0.9782      3576
+     macro avg     0.9699    0.7855    0.8530      3576
+  weighted avg     0.9778    0.9782    0.9755      3576
+

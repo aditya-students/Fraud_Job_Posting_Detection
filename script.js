@@ -69,7 +69,8 @@ document.querySelectorAll("[data-sample]").forEach((btn) => {
     const key = btn.dataset.sample;
     if (key === "clear") {
       form.reset();
-      thresholdValue.textContent = "0.50";
+      thresholdInput.value = "0.35";
+      thresholdValue.textContent = "0.35";
       showState(stateEmpty);
       return;
     }

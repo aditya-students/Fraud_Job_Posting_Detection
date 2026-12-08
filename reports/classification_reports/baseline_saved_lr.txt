@@ -1,0 +1,11 @@
+Classification Report — Baseline Saved LR (C=10)
+============================================================
+                precision    recall  f1-score   support
+
+Legitimate (0)     0.9941    0.9921    0.9931      3403
+Fraudulent (1)     0.8500    0.8844    0.8669       173
+
+      accuracy                         0.9869      3576
+     macro avg     0.9221    0.9382    0.9300      3576
+  weighted avg     0.9871    0.9869    0.9870      3576
+

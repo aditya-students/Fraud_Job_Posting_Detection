@@ -1,0 +1,6 @@
+strategy,val_fraud_f1,val_pr_auc,test_accuracy,test_fraud_precision,test_fraud_recall,test_fraud_f1,test_roc_auc,test_pr_auc,train_time_sec
+"1. Original Distribution (LR, unweighted)",0.7672,0.9019,0.9835,0.9831,0.6705,0.7973,0.9916,0.9224,2.3
+2. Class-Weighted LR (balanced),0.8191,0.911,0.9832,0.7897,0.8902,0.837,0.9924,0.9315,2.61
+"3. Class-Weighted Linear SVM (balanced, calibrated)",0.8359,0.9128,0.9885,0.9648,0.7919,0.8698,0.9919,0.9412,10.16
+4. RandomOverSampler + LR (inside pipeline),0.8143,0.9113,0.9846,0.8138,0.8844,0.8476,0.9923,0.9349,2.99
+5. SVD(200) + SMOTE + LR (inside pipeline),0.5649,0.7814,0.9354,0.4203,0.8844,0.5698,0.9735,0.8043,15.22
